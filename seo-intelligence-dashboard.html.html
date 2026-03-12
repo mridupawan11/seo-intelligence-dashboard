@@ -1508,6 +1508,41 @@ a:hover { text-decoration: underline; }
 .no-data-msg .no-data-icon { font-size: 48px; margin-bottom: 12px; }
 .no-data-msg p { font-size: 14px; }
 
+/* Demo Button */
+.demo-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius);
+  padding: 14px 36px;
+  font-family: var(--font-body);
+  font-size: 15px; font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: 0.2px;
+  margin-top: 12px;
+}
+
+.demo-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.demo-banner {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-size: 12px; font-weight: 600;
+  color: var(--warning);
+  margin-bottom: 16px;
+}
+
 /* Back to Input Button */
 .back-to-input-btn {
   display: inline-flex; align-items: center; gap: 6px;
@@ -1554,6 +1589,13 @@ a:hover { text-decoration: underline; }
   <div class="input-panel" id="inputPanel">
     <h1 class="section-title">Competitive SEO Intelligence</h1>
     <p class="section-subtitle">Upload keyword exports from Semrush, Ahrefs, or Moz. Analyze up to 11 companies side by side.</p>
+
+    <div style="text-align:center;margin-bottom:28px">
+      <button class="demo-btn" onclick="loadDemo()">
+        🎯 Try Demo — Load Sample Data
+      </button>
+      <div style="margin-top:8px;font-size:12px;color:var(--text-tertiary)">No file upload needed · Sample HR tech data with 4 companies</div>
+    </div>
 
     <!-- Your Company -->
     <div class="your-company-card">
@@ -1609,7 +1651,10 @@ a:hover { text-decoration: underline; }
 
   <!-- ═══════════════ RESULTS PANEL ═══════════════ -->
   <div class="results-panel" id="resultsPanel">
-    <button class="back-to-input-btn" onclick="showInputPanel()">← Back to Input</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+      <button class="back-to-input-btn" onclick="showInputPanel()" style="margin-bottom:0">← Back to Input</button>
+      <div class="demo-banner" id="demoBanner" style="display:none">🎯 Demo Mode — Sample HR Tech Data</div>
+    </div>
 
     <!-- 3A: Overview -->
     <div class="result-section" id="overviewSection">
@@ -3344,6 +3389,148 @@ function downloadOppCsv() {
   const rows = [['Keyword', 'URL', 'Position', 'Volume', 'KD', 'Traffic', 'Intent', 'Opportunity Score']];
   opps.forEach(r => rows.push([r.keyword, r.url, r.position, r.volume, r.kd, r.traffic, r.intent, r.score]));
   downloadCsv(rows, 'keyword-opportunities.csv');
+}
+
+// ═══════════════════════════════════════════════
+// DEMO MODE — Sample Data
+// ═══════════════════════════════════════════════
+function makeDemoRows(kws) {
+  return kws.map(k => ({
+    keyword: k.keyword,
+    url: k.url,
+    traffic: k.traffic,
+    volume: k.volume,
+    kd: k.kd,
+    position: k.position,
+    intent: k.intent || '',
+  }));
+}
+
+function loadDemo() {
+  companies = [];
+
+  // ── YOUR COMPANY: HRFlow (mid-size HRMS) ──────────────────────────
+  const hrflowKws = makeDemoRows([
+    { keyword:'hrflow', url:'https://hrflow.io/', traffic:8200, volume:9500, kd:22, position:1, intent:'navigational' },
+    { keyword:'hrflow pricing', url:'https://hrflow.io/pricing', traffic:1800, volume:2200, kd:18, position:2, intent:'commercial' },
+    { keyword:'hr software', url:'https://hrflow.io/hr-software', traffic:3100, volume:18000, kd:72, position:9, intent:'commercial' },
+    { keyword:'hrms software', url:'https://hrflow.io/hrms', traffic:2600, volume:14000, kd:68, position:11, intent:'commercial' },
+    { keyword:'employee onboarding software', url:'https://hrflow.io/features/onboarding', traffic:2100, volume:8500, kd:55, position:7, intent:'commercial' },
+    { keyword:'leave management system', url:'https://hrflow.io/features/leave', traffic:1900, volume:7200, kd:51, position:8, intent:'commercial' },
+    { keyword:'payroll management software', url:'https://hrflow.io/features/payroll', traffic:1600, volume:12000, kd:74, position:14, intent:'commercial' },
+    { keyword:'hr automation tool', url:'https://hrflow.io/features/automation', traffic:980, volume:3400, kd:44, position:6, intent:'commercial' },
+    { keyword:'what is hrms', url:'https://hrflow.io/blog/what-is-hrms', traffic:1400, volume:5500, kd:38, position:5, intent:'informational' },
+    { keyword:'hrms vs hris', url:'https://hrflow.io/blog/hrms-vs-hris', traffic:870, volume:3200, kd:35, position:6, intent:'informational' },
+    { keyword:'employee engagement software', url:'https://hrflow.io/features/engagement', traffic:720, volume:6800, kd:62, position:16, intent:'commercial' },
+    { keyword:'hr software for small business', url:'https://hrflow.io/small-business', traffic:640, volume:4100, kd:58, position:13, intent:'commercial' },
+    { keyword:'best hr software 2024', url:'https://hrflow.io/blog/best-hr-software', traffic:580, volume:5200, kd:65, position:18, intent:'commercial' },
+    { keyword:'performance management system', url:'https://hrflow.io/features/performance', traffic:540, volume:5800, kd:60, position:17, intent:'commercial' },
+    { keyword:'hr software comparison', url:'https://hrflow.io/compare', traffic:490, volume:2900, kd:52, position:12, intent:'commercial' },
+    { keyword:'free hr software', url:'https://hrflow.io/blog/free-hr-software', traffic:430, volume:3600, kd:48, position:15, intent:'commercial' },
+    { keyword:'cloud hr software', url:'https://hrflow.io/cloud', traffic:390, volume:2700, kd:55, position:19, intent:'commercial' },
+    { keyword:'hrflow demo', url:'https://hrflow.io/demo', traffic:1100, volume:1300, kd:12, position:1, intent:'commercial' },
+    { keyword:'attendance management software', url:'https://hrflow.io/features/attendance', traffic:760, volume:4400, kd:50, position:10, intent:'commercial' },
+    { keyword:'hr workflow automation', url:'https://hrflow.io/blog/hr-workflow', traffic:310, volume:1800, kd:40, position:8, intent:'informational' },
+    { keyword:'employee database software', url:'https://hrflow.io/features/database', traffic:280, volume:2100, kd:46, position:11, intent:'commercial' },
+    { keyword:'hr software roi calculator', url:'https://hrflow.io/tools/roi-calculator', traffic:420, volume:1200, kd:28, position:4, intent:'commercial' },
+    { keyword:'hr compliance checklist', url:'https://hrflow.io/resources/compliance-checklist', traffic:510, volume:2800, kd:32, position:5, intent:'informational' },
+    { keyword:'hr kpi template', url:'https://hrflow.io/resources/hr-kpi-template', traffic:380, volume:2200, kd:30, position:6, intent:'informational' },
+  ]);
+
+  // ── COMPETITOR 1: Darwinbox ────────────────────────────────────────
+  const darwinboxKws = makeDemoRows([
+    { keyword:'darwinbox', url:'https://darwinbox.com/', traffic:14200, volume:16000, kd:20, position:1, intent:'navigational' },
+    { keyword:'darwinbox pricing', url:'https://darwinbox.com/pricing', traffic:2900, volume:3400, kd:15, position:1, intent:'commercial' },
+    { keyword:'darwinbox hrms', url:'https://darwinbox.com/hrms', traffic:2100, volume:2600, kd:18, position:1, intent:'navigational' },
+    { keyword:'hr software', url:'https://darwinbox.com/hr-software', traffic:4200, volume:18000, kd:72, position:4, intent:'commercial' },
+    { keyword:'hrms software', url:'https://darwinbox.com/hrms-software', traffic:3800, volume:14000, kd:68, position:5, intent:'commercial' },
+    { keyword:'employee onboarding software', url:'https://darwinbox.com/onboarding', traffic:3100, volume:8500, kd:55, position:3, intent:'commercial' },
+    { keyword:'payroll software india', url:'https://darwinbox.com/payroll', traffic:2800, volume:9200, kd:58, position:4, intent:'commercial' },
+    { keyword:'talent management system', url:'https://darwinbox.com/talent', traffic:2200, volume:7600, kd:62, position:5, intent:'commercial' },
+    { keyword:'best hrms india', url:'https://darwinbox.com/blog/best-hrms-india', traffic:1900, volume:6400, kd:48, position:3, intent:'commercial' },
+    { keyword:'hr analytics software', url:'https://darwinbox.com/analytics', traffic:1600, volume:5100, kd:54, position:6, intent:'commercial' },
+    { keyword:'workforce management software', url:'https://darwinbox.com/workforce', traffic:1400, volume:8900, kd:66, position:8, intent:'commercial' },
+    { keyword:'employee self service portal', url:'https://darwinbox.com/ess', traffic:1200, volume:4200, kd:44, position:5, intent:'commercial' },
+    { keyword:'hr software comparison', url:'https://darwinbox.com/compare', traffic:980, volume:2900, kd:52, position:4, intent:'commercial' },
+    { keyword:'recruitment management system', url:'https://darwinbox.com/recruitment', traffic:870, volume:5800, kd:60, position:7, intent:'commercial' },
+    { keyword:'succession planning software', url:'https://darwinbox.com/succession', traffic:640, volume:3200, kd:50, position:6, intent:'commercial' },
+    { keyword:'hr digital transformation', url:'https://darwinbox.com/blog/hr-digital-transformation', traffic:580, volume:4100, kd:42, position:5, intent:'informational' },
+    { keyword:'employee lifecycle management', url:'https://darwinbox.com/blog/employee-lifecycle', traffic:490, volume:2600, kd:38, position:6, intent:'informational' },
+    { keyword:'core hr software', url:'https://darwinbox.com/core-hr', traffic:760, volume:3900, kd:56, position:8, intent:'commercial' },
+    { keyword:'hr chatbot', url:'https://darwinbox.com/features/chatbot', traffic:420, volume:2100, kd:36, position:5, intent:'commercial' },
+    { keyword:'mobile hr app', url:'https://darwinbox.com/mobile', traffic:380, volume:1900, kd:34, position:4, intent:'commercial' },
+  ]);
+
+  // ── COMPETITOR 2: Keka ─────────────────────────────────────────────
+  const kekaKws = makeDemoRows([
+    { keyword:'keka hr', url:'https://keka.com/', traffic:18400, volume:21000, kd:18, position:1, intent:'navigational' },
+    { keyword:'keka payroll', url:'https://keka.com/payroll', traffic:4100, volume:4800, kd:14, position:1, intent:'navigational' },
+    { keyword:'keka pricing', url:'https://keka.com/pricing', traffic:3200, volume:3900, kd:12, position:1, intent:'commercial' },
+    { keyword:'hr software', url:'https://keka.com/hr-software', traffic:5100, volume:18000, kd:72, position:3, intent:'commercial' },
+    { keyword:'payroll software', url:'https://keka.com/payroll-software', traffic:4400, volume:15000, kd:70, position:4, intent:'commercial' },
+    { keyword:'leave management software', url:'https://keka.com/leave-management', traffic:2800, volume:7200, kd:51, position:3, intent:'commercial' },
+    { keyword:'performance management software', url:'https://keka.com/performance', traffic:2400, volume:6800, kd:58, position:4, intent:'commercial' },
+    { keyword:'best payroll software india', url:'https://keka.com/blog/best-payroll-software', traffic:2100, volume:8100, kd:54, position:3, intent:'commercial' },
+    { keyword:'hr software for mid size companies', url:'https://keka.com/mid-market', traffic:1700, volume:3400, kd:46, position:4, intent:'commercial' },
+    { keyword:'employee engagement platform', url:'https://keka.com/engagement', traffic:1500, volume:5200, kd:60, position:6, intent:'commercial' },
+    { keyword:'talent acquisition software', url:'https://keka.com/recruitment', traffic:1300, volume:4600, kd:62, position:7, intent:'commercial' },
+    { keyword:'hr software comparison', url:'https://keka.com/compare', traffic:1100, volume:2900, kd:52, position:3, intent:'commercial' },
+    { keyword:'what is payroll software', url:'https://keka.com/blog/what-is-payroll-software', traffic:920, volume:3800, kd:36, position:4, intent:'informational' },
+    { keyword:'employee pulse survey', url:'https://keka.com/tools/pulse-survey', traffic:840, volume:2400, kd:32, position:3, intent:'commercial' },
+    { keyword:'hr policy template', url:'https://keka.com/resources/hr-policy-template', traffic:780, volume:3100, kd:28, position:4, intent:'informational' },
+    { keyword:'okr software', url:'https://keka.com/okr', traffic:720, volume:4200, kd:54, position:8, intent:'commercial' },
+    { keyword:'hr software roi', url:'https://keka.com/blog/hr-software-roi', traffic:560, volume:1800, kd:38, position:5, intent:'informational' },
+    { keyword:'employee offboarding process', url:'https://keka.com/blog/offboarding', traffic:490, volume:2600, kd:34, position:6, intent:'informational' },
+    { keyword:'360 degree feedback software', url:'https://keka.com/360-feedback', traffic:640, volume:3500, kd:48, position:7, intent:'commercial' },
+    { keyword:'hr dashboard template', url:'https://keka.com/resources/hr-dashboard', traffic:420, volume:2200, kd:30, position:5, intent:'informational' },
+  ]);
+
+  // ── COMPETITOR 3: Zoho People ──────────────────────────────────────
+  const zohoKws = makeDemoRows([
+    { keyword:'zoho people', url:'https://zoho.com/people/', traffic:22000, volume:26000, kd:16, position:1, intent:'navigational' },
+    { keyword:'zoho hr', url:'https://zoho.com/people/hr', traffic:5400, volume:6200, kd:14, position:1, intent:'navigational' },
+    { keyword:'zoho people pricing', url:'https://zoho.com/people/pricing', traffic:3800, volume:4400, kd:12, position:1, intent:'commercial' },
+    { keyword:'hr software', url:'https://zoho.com/people/hr-software', traffic:6200, volume:18000, kd:72, position:2, intent:'commercial' },
+    { keyword:'online hr software', url:'https://zoho.com/people/online-hr', traffic:3100, volume:7400, kd:60, position:4, intent:'commercial' },
+    { keyword:'hr software for small business', url:'https://zoho.com/people/small-business', traffic:2700, volume:4100, kd:58, position:3, intent:'commercial' },
+    { keyword:'time and attendance software', url:'https://zoho.com/people/attendance', traffic:2400, volume:6600, kd:54, position:4, intent:'commercial' },
+    { keyword:'employee management software', url:'https://zoho.com/people/employee-management', traffic:2100, volume:8200, kd:64, position:5, intent:'commercial' },
+    { keyword:'hr software free trial', url:'https://zoho.com/people/free-trial', traffic:1800, volume:3200, kd:40, position:3, intent:'commercial' },
+    { keyword:'cloud based hr software', url:'https://zoho.com/people/cloud', traffic:1600, volume:4800, kd:56, position:5, intent:'commercial' },
+    { keyword:'hr software comparison', url:'https://zoho.com/people/compare', traffic:1400, volume:2900, kd:52, position:2, intent:'commercial' },
+    { keyword:'best hr software for startups', url:'https://zoho.com/people/startups', traffic:1200, volume:3600, kd:48, position:4, intent:'commercial' },
+    { keyword:'employee document management', url:'https://zoho.com/people/documents', traffic:980, volume:2800, kd:42, position:5, intent:'commercial' },
+    { keyword:'hr software integration', url:'https://zoho.com/people/integrations', traffic:860, volume:2200, kd:38, position:4, intent:'commercial' },
+    { keyword:'hr reporting software', url:'https://zoho.com/people/reports', traffic:740, volume:3100, kd:50, position:6, intent:'commercial' },
+    { keyword:'shift scheduling software', url:'https://zoho.com/people/scheduling', traffic:680, volume:4200, kd:52, position:7, intent:'commercial' },
+    { keyword:'hr software benefits', url:'https://zoho.com/people/blog/hr-software-benefits', traffic:560, volume:1900, kd:34, position:5, intent:'informational' },
+    { keyword:'hr software implementation guide', url:'https://zoho.com/people/blog/implementation', traffic:480, volume:1600, kd:32, position:6, intent:'informational' },
+    { keyword:'employee satisfaction survey template', url:'https://zoho.com/people/resources/survey-template', traffic:640, volume:2800, kd:30, position:4, intent:'informational' },
+    { keyword:'hr metrics dashboard', url:'https://zoho.com/people/tools/hr-metrics', traffic:520, volume:2400, kd:36, position:5, intent:'commercial' },
+  ]);
+
+  // Build company objects
+  const demoCompanies = [
+    { name: 'HRFlow', url: 'https://hrflow.io', brandKw: ['hrflow', 'hr flow'], isOwn: true, color: COMPANY_COLORS[0], rows: hrflowKws },
+    { name: 'Darwinbox', url: 'https://darwinbox.com', brandKw: ['darwinbox', 'darwin box'], isOwn: false, color: COMPANY_COLORS[1], rows: darwinboxKws },
+    { name: 'Keka', url: 'https://keka.com', brandKw: ['keka'], isOwn: false, color: COMPANY_COLORS[2], rows: kekaKws },
+    { name: 'Zoho People', url: 'https://zoho.com/people', brandKw: ['zoho'], isOwn: false, color: COMPANY_COLORS[3], rows: zohoKws },
+  ];
+
+  companies = demoCompanies;
+  for (const c of companies) {
+    c.rows.forEach(r => { r.branded = isBranded(r.keyword, c.name, c.brandKw); });
+    computeCompanyMetrics(c);
+  }
+
+  gapState.activeComps = [];
+  gapState.showAll = false;
+
+  document.getElementById('demoBanner').style.display = '';
+  renderResults();
+  document.getElementById('inputPanel').style.display = 'none';
+  document.getElementById('resultsPanel').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // Keyboard shortcut
